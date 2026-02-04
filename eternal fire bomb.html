@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Just a question</title>
+
+  <!-- iPhone fullscreen / PWA -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="…" />
+
+  <!-- Hide referrer -->
+  <meta name="referrer" content="no-referrer" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      overflow: hidden;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      border-radius: 24px;
+      padding: 50px 40px;
+      text-align: center;
+      max-width: 440px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+      animation: fadeIn 1.5s ease;
+    }
+
+    h1 {
+      font-size: 2.6rem;
+      margin-bottom: 15px;
+    }
+
+    h1 span { color: #ff5f9e; }
+
+    p {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      opacity: 0.95;
+      margin-top: 15px;
+    }
+
+    .buttons {
+      margin-top: 30px;
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 14px 28px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+    }
+
+    .yes {
+      background: #ff5f9e;
+      color: white;
+    }
+
+    .no {
+      background: rgba(255,255,255,0.2);
+      color: white;
+    }
+
+    .hidden { display: none; }
+
+    .heart {
+      font-size: 2.5rem;
+      margin: 20px 0;
+      animation: pulse 1.5s infinite;
+    }
+
+    .signature {
+      margin-top: 30px;
+      font-size: 0.95rem;
+      opacity: 0.8;
+    }
+
+    .floating-hearts span {
+      position: absolute;
+      bottom: -20px;
+      font-size: 1.2rem;
+      animation: floatUp linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0); opacity: 0; }
+      to { transform: translateY(-110vh); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="questionCard">
+    <h1>Nour 💖</h1>
+    <p>Will you be my Valentine?</p>
+
+    <div class="buttons">
+      <button class="yes" id="yesBtn">Yes 💘</button>
+      <button class="no" id="noBtn">No 🙈</button>
+    </div>
+  </div>
+
+  <div class="card hidden" id="loveCard">
+    <h1>Khalil <span>❤</span> Nour</h1>
+    <div class="heart">💖</div>
+    <p>
+      Nour,<br />
+      You are not just someone I love — you are the calm in my chaos,
+      the warmth I feel even in silence, and the place my heart chooses
+      dimaa dimaa dimaaa.
+    </p>
+    <p>
+      With you, love feels simple, real, and endlessly deep.
+      This is my heart, written honestly — always yours.
+    </p>
+    <div class="signature">
+      To my quiet miracle,<br />
+      Forever yours ya nawarty,<br />
+      jouuteeem<br />
+      Khalil
+    </div>
+  </div>
+
+  <div class="floating-hearts">
+    <span style="left: 10%; animation-duration: 10s;">❤</span>
+    <span style="left: 25%; animation-duration: 14s;">💗</span>
+    <span style="left: 40%; animation-duration: 12s;">💖</span>
+    <span style="left: 60%; animation-duration: 16s;">❤</span>
+    <span style="left: 75%; animation-duration: 11s;">💘</span>
+    <span style="left: 90%; animation-duration: 15s;">💞</span>
+  </div>
+
+  <script>
+    const noMessages = [
+      'Are you sure? 🥺',
+      'But we would be so cute together 💕',
+      "Don't break my heart 💔",
+      'What about a maybe? 😏',
+      'Just think about it once more 💭',
+      'My heart is right here you know 💗',
+      'This could be our story ✨',
+      "I promise I'll make you smile 😊",
+      'Last chance before I fall harder 😩',
+      "Okay… now you're just teasing me 😌"
+    ];
+
+    const yesMessages = [
+      'Yes 💘',
+      'Okay… yes ❤️',
+      'I choose you 💞',
+      "Let's do this 💕",
+      'I was waiting for this 😍',
+      'My heart says yes 💖',
+      'Be mine 🥰'
+    ];
+
+    let noClicks = 0;
+
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const questionCard = document.getElementById('questionCard');
+    const loveCard = document.getElementById('loveCard');
+
+    noBtn.addEventListener('click', () => {
+      noClicks++;
+      const scale = 1 + noClicks * 0.18;
+      yesBtn.style.transform = `scale(${scale})`;
+      noBtn.textContent = noMessages[noClicks % noMessages.length];
+      yesBtn.textContent = yesMessages[noClicks % yesMessages.length];
+    });
+
+    yesBtn.addEventListener('click', () => {
+      questionCard.classList.add('hidden');
+      loveCard.classList.remove('hidden');
+    });
+  </script>
+
+</body>
+</html>
